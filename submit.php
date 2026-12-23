@@ -117,7 +117,7 @@ function row($label, $value) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?php echo count($errors) ? 'Registration Errors' : 'Registration Successful'; ?></title>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="box wide">
