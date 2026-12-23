@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Online Registration Form</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="box wide">
+  <div class="top">
+    <h1>Online Registration Form</h1>
+    <p>Fill in all sections and click Submit. Fields marked * are compulsory.</p>
+  </div>
+  <!-- progress bar (updated by jQuery) -->
+  <div class="progress-area">
+    <div class="progress-text">Sections completed: <b id="doneCount">0</b> / 4</div>
+    <div class="progress-bar"><div id="progressFill"></div></div>
+  </div>
+  <form id="regForm" action="submit.php" method="POST" novalidate>
+    <div id="summary" class="summary"></div>
+    <!-- ========== 1. PERSONAL DETAILS ========== -->
+    <div class="sec" id="sec1">
+      <h3>1. Personal Details <span class="tick">&#10003;</span></h3>
+      <div class="cols">
+        <div class="r" data-field="fullname">
+          <label class="l" for="fullname">Full Name *</label>
+          <input type="text" id="fullname" name="fullname" placeholder="e.g. Gagana M">
+          <span class="err"></span>
+        </div>
+        <div class="r" data-field="fathername">
+          <label class="l" for="fathername">Father / Guardian Name *</label>
+          <input type="text" id="fathername" name="fathername">
+          <span class="err"></span>
+        </div>
+        <div class="r" data-field="dob">
+          <label class="l" for="dob">Date of Birth *</label>
+          <input type="date" id="dob" name="dob">
+          <span class="note" id="ageText"></span>
+          <span class="err"></span>
+        </div>
+      </div>
+      <div class="cols">
+        <div class="r" data-field="gender">
+          <label class="l">Gender *</label>
+          <span class="o"><input type="radio" name="gender" value="Female"> Female</span>
+          <span class="o"><input type="radio" name="gender" value="Male"> Male</span>
+          <span class="o"><input type="radio" name="gender" value="Other"> Other</span>
+          <span class="err"></span>
+        </div>
+        <div class="r" data-field="bloodgroup">
+          <label class="l" for="bloodgroup">Blood Group</label>
+          <select id="bloodgroup" name="bloodgroup">
+            <option value="">Select</option>
+            <option>A+</option><option>A-</option><option>B+</option><option>B-</option>
+            <option>O+</option><option>O-</option><option>AB+</option><option>AB-</option>
+          </select>
+        </div>
+        <div class="r" data-field="nationality">
+          <label class="l" for="nationality">Nationality *</label>
+          <input type="text" id="nationality" name="nationality" value="Indian">
+          <span class="err"></span>
+        </div>
+      </div>
+    </div>
+    <!-- ========== 2. CONTACT AND ADDRESS ========== -->
+    <div class="sec" id="sec2">
+      <h3>2. Contact and Address <span class="tick">&#10003;</span></h3>
+      <div class="cols">
+        <div class="r" data-field="email">
+          <label class="l" for="email">Email Address *</label>
+          <input type="email" id="email" name="email" placeholder="name@example.com">
+          <span class="err"></span>
+        </div>
+        <div class="r" data-field="mobile">
+          <label class="l" for="mobile">Mobile Number *</label>
+          <input type="text" id="mobile" name="mobile" maxlength="10" placeholder="10 digits">
+          <span class="err"></span>
+        </div>
+        <div class="r" data-field="parentmobile">
+          <label class="l" for="parentmobile">Parent's Mobile Number</label>
+          <input type="text" id="parentmobile" name="parentmobile" maxlength="10" placeholder="optional">
+          <span class="err"></span>
+        </div>
+      </div>
+      <div class="r" data-field="address">
+        <label class="l" for="address">Address *</label>
+        <textarea id="address" name="address" rows="2" maxlength="150" placeholder="House no., street, area"></textarea>
+        <span class="note"><span id="addrCount">0</span> / 150 characters</span>
+        <span class="err"></span>
+      </div>
+      <div class="cols">
+        <div class="r" data-field="city">
+          <label class="l" for="city">City *</label>
+          <input type="text" id="city" name="city">
+          <span class="err"></span>
+        </div>
+        <div class="r" data-field="state">
+          <label class="l" for="state">State *</label>
+          <select id="state" name="state">
+            <option value="">Select State</option>
+            <option>Andhra Pradesh</option><option>Assam</option><option>Bihar</option>
+            <option>Chhattisgarh</option><option>Delhi</option><option>Goa</option>
+            <option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option>
+            <option>Jharkhand</option><option>Karnataka</option><option>Kerala</option>
+            <option>Madhya Pradesh</option><option>Maharashtra</option><option>Odisha</option>
+            <option>Punjab</option><option>Rajasthan</option><option>Tamil Nadu</option>
+            <option>Telangana</option><option>Uttar Pradesh</option><option>Uttarakhand</option>
+            <option>West Bengal</option>
+          </select>
+          <span class="err"></span>
+        </div>
+        <div class="r" data-field="pin">
+          <label class="l" for="pin">PIN Code *</label>
+          <input type="text" id="pin" name="pin" maxlength="6" placeholder="6 digits">
+          <span class="err"></span>
+        </div>
+      </div>
+    </div>
+    <!-- ========== 3. ACADEMIC DETAILS ========== -->
+    <div class="sec" id="sec3">
+      <h3>3. Academic Details <span class="tick">&#10003;</span></h3>
+      <div class="cols">
+        <div class="r" data-field="qualification">
+          <label class="l" for="qualification">Last Qualification *</label>
+          <select id="qualification" name="qualification">
+            <option value="">Select</option>
+            <option>12th / PUC</option><option>Diploma</option><option>Other</option>
+          </select>
+          <span class="err"></span>
+        </div>
+        <div class="r" data-field="institution">
+          <label class="l" for="institution">School / College Name *</label>
+          <input type="text" id="institution" name="institution">
+          <span class="err"></span>
+        </div>
+        <div class="r" data-field="board">
+          <label class="l" for="board">Board / University *</label>
+          <select id="board" name="board">
+            <option value="">Select</option>
+            <option>State Board</option><option>CBSE</option><option>ICSE</option><option>Other</option>
+          </select>
+          <span class="err"></span>
+        </div>
+      </div>
+      <div class="cols">
+        <div class="r" data-field="passyear">
+          <label class="l" for="passyear">Year of Passing *</label>
+          <input type="text" id="passyear" name="passyear" maxlength="4" placeholder="e.g. 2024">
+          <span class="err"></span>
+        </div>
+        <div class="r" data-field="percentage">
+          <label class="l" for="percentage">Percentage *</label>
+          <input type="text" id="percentage" name="percentage" maxlength="5" placeholder="e.g. 89.5">
+          <span class="err"></span>
+        </div>
+        <div class="r" data-field="course">
+          <label class="l" for="course">Course Applied For *</label>
+          <select id="course" name="course">
+            <option value="">Select Course</option>
+            <option>Computer Science and Engineering</option>
+            <option>Information Science and Engineering</option>
+            <option>Electronics and Communication Engineering</option>
+            <option>Mechanical Engineering</option>
+            <option>Civil Engineering</option>
+          </select>
+          <span class="err"></span>
+        </div>
+      </div>
+      <div class="r" data-field="entrance">
+        <label class="l">Which entrance exam did you write? *</label>
+        <span class="o"><input type="radio" name="entrance" value="KCET"> KCET</span>
+        <span class="o"><input type="radio" name="entrance" value="COMEDK"> COMEDK</span>
+        <span class="o"><input type="radio" name="entrance" value="JEE Main"> JEE Main</span>
+        <span class="o"><input type="radio" name="entrance" value="None"> None</span>
+        <span class="err"></span>
+      </div>
+    </div>
+    <!-- ========== 4. SKILLS AND INTERESTS ========== -->
+    <div class="sec" id="sec4">
+      <h3>4. Skills and Interests <span class="tick">&#10003;</span></h3>
+      <div class="r" data-field="skills">
+        <label class="l">Languages / technologies you know *</label>
+        <span class="o"><input type="checkbox" name="skills[]" value="HTML &amp; CSS"> HTML &amp; CSS</span>
+        <span class="o"><input type="checkbox" name="skills[]" value="JavaScript"> JavaScript</span>
+        <span class="o"><input type="checkbox" name="skills[]" value="Python"> Python</span>
+        <span class="o"><input type="checkbox" name="skills[]" value="Java"> Java</span>
+        <span class="o"><input type="checkbox" name="skills[]" value="C"> C</span>
+        <span class="o"><input type="checkbox" name="skills[]" value="PHP"> PHP</span>
+        <span class="err"></span>
+      </div>
+      <div class="r" data-field="level">
+        <label class="l">Your skill level *</label>
+        <span class="o"><input type="radio" name="level" value="Beginner"> Beginner</span>
+        <span class="o"><input type="radio" name="level" value="Intermediate"> Intermediate</span>
+        <span class="o"><input type="radio" name="level" value="Advanced"> Advanced</span>
+        <span class="err"></span>
+      </div>
+      <div class="r" data-field="project">
+        <label class="l">Have you done any project before? *</label>
+        <span class="o"><input type="radio" name="project" value="Yes"> Yes</span>
+        <span class="o"><input type="radio" name="project" value="No"> No</span>
+        <span class="err"></span>
+      </div>
+      <!-- shown only when the answer is Yes -->
+      <div class="r hidden" id="projectBox" data-field="projecttitle">
+        <label class="l" for="projecttitle">Project Title *</label>
+        <input type="text" id="projecttitle" name="projecttitle" placeholder="e.g. Library Management System">
+        <span class="err"></span>
+      </div>
+      <div class="r" data-field="reason">
+        <label class="l" for="reason">Why do you want to join this course? <span class="note">(10 to 150 characters)</span></label>
+        <textarea id="reason" name="reason" rows="2" maxlength="150"></textarea>
+        <span class="note"><span id="reasonCount">0</span> / 150 characters</span>
+        <span class="err"></span>
+      </div>
+    </div>
+    <div class="r" data-field="terms">
+      <label class="o"><input type="checkbox" id="terms" name="terms" value="yes"> I confirm that all the details entered above are correct. *</label>
+      <span class="err"></span>
+    </div>
+    <input type="submit" id="submitBtn" class="btn" value="Submit">
+    <input type="reset" id="resetBtn" class="btn2" value="Reset">
+  </form>
+</div>
+<script src="js/jquery.min.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>
